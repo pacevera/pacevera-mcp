@@ -158,7 +158,7 @@ Claude Desktop and other local MCP hosts are supported through the desktop exten
 
 ## Release status
 
-The current public release is `v0.6.4`, using Decision Engine `1.15.0` and `base_rules@1.8.0`. It is free to download and use. It includes ten public tools, bounded local continuity, personalized single-workout generation, decision traces, package validation／dry-run／rollback, and an optional local Google Health connection. The Oura and WHOOP readers were implemented from their published API specifications and have not yet been validated against real responses; Apple Health, Garmin, Google Health, and Strava readers were developed from real export files.
+The current public release is `v0.6.5`, using Decision Engine `1.15.0` and `base_rules@1.8.1`. It is free to download and use. It includes ten public tools, bounded local continuity, personalized single-workout generation, decision traces, package validation／dry-run／rollback, and an optional local Google Health connection. The Oura and WHOOP readers were implemented from their published API specifications and have not yet been validated against real responses; Apple Health, Garmin, Google Health, and Strava readers were developed from real export files.
 
 ## Support
 
@@ -169,7 +169,7 @@ The current public release is `v0.6.4`, using Decision Engine `1.15.0` and `base
 
 Pacevera is proprietary software. See [LICENSE](LICENSE) for the applicable terms.
 
-## Pacevera v0.6.4
+## Pacevera v0.6.5
 
 The Claude Desktop extension includes Today’s Brief, evidence-first local export reading, and plain-language tool titles. During installation, choose **Your exported health data folder** and select the parent folder containing any of these optional subfolders:
 
@@ -210,6 +210,8 @@ consent, and at most 100 accounts can authorize the connection, counted over the
 app's entire lifetime. Reading your own exported folders, supplying evidence
 through your AI host, and every decision tool are unaffected.
 
+v0.6.5 keeps Google Health where it belongs. If a request to connect, sync or disconnect is redirected anywhere other than the address it was meant for, Pacevera stops it, so your sign-in details are not sent on; a sync stopped this way leaves the data you already have as it was. The sources behind the rule that eases a session on low readiness now include a 2026 season-long study of eleven elite swimmers, together with what it cannot tell you. The terms in this download describe the Google Health connection and Garmin sync as they are: optional parts of the preview that contact Google or Garmin only after you set them up. The same readings and the same plan give the same decision as in v0.6.4.
+
 v0.6.4 listens to Garmin's own weekly HRV status. When Garmin rates your seven-day HRV as low or unbalanced for that day, Pacevera keeps today's session at the intensity you planned instead of stepping it up; a balanced status or no status leaves everything as before. Only that status is kept, next to the overnight HRV reading Pacevera already saved. Recovery explanations now name each reading — for example, resting heart rate against your reference and by how much — say when the HRV behind the score is days old, and point to the reading pulling recovery down most. Garmin sync now refuses to be redirected anywhere other than Garmin's own address. Your assistant also stops reading Pacevera's internal guidance out to you and tells you directly what changed and how many days of data it rests on.
 
 v0.6.3 adds a one-minute heart-rate recovery reading for Garmin runs. After syncing, ask about a specific run date. Pacevera reports the heart-rate readings near the stop and about a minute later, along with the difference. If the recording cannot support a reading, Pacevera explains why. This reading describes that run and leaves your training decision unchanged.
@@ -224,7 +226,7 @@ v0.5.9 adds an optional Garmin sync through Garmin's own Personal API. Create a 
 
 v0.5.9 also changes what a decision will do. Raising a session now needs a recovery reading from the last 24 hours, and when HRV is what carries it, the HRV reading itself must be that recent; a stale reading holds the session rather than raising it. One workout that reaches the folder through two sources — a Garmin activity also synced into Apple Health — is counted once. A measured HRV reading takes precedence over a vendor readiness score for the same day, and Body Battery is kept as evidence but no longer scored. Readings that carry only a date, such as Garmin's daily resting heart rate, are placed at local noon, so east of UTC+12 today's reading is read today. Sleep you only describe in conversation is treated as reference: it can no longer raise a session, and the answer asks you to add the night from your device. The local plan decision now reads your evidence folder instead of failing, asking to open the dashboard writes a local page with today's decision and a weekly-trends chart, and today's evidence preview also returns 7, 28 and 90-day personal reference values.
 
-v0.6.4 is free to download and use, as earlier versions were.
+v0.6.5 is free to download and use, as earlier versions were.
 
 v0.5.8 corrects three things a decision was saying that it could not support. When a movement you ruled out emptied a session, the replacement Pacevera offered had never been checked against the same restriction — say you cannot squat, and both barbell squats came out while a bodyweight squat went in, with the reason line mentioning only what had been removed. The replacement now passes the same check, and when nothing passes, no movement is named and the limitation says why instead of inventing one. It also tells you the movement is a fallback rather than something taken from your own plan, which it never used to mention at all. When no rule acts, the closing sentence no longer says every reading is in range: recovery below 60 on an already-easy day, or muscle-group fatigue at 40 on a day that is not hard, can cross a line without any rule acting, and the sentence now names the reading, the line, and why nothing stepped in. And on a week with no recorded training at all, it no longer says the target muscles carry no load from the last week — there was nothing to read, which is a different statement, and it is the one you now get.
 

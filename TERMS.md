@@ -5,8 +5,8 @@ This file is the GitHub public mirror of the canonical Terms:
 `docs/terms-of-use.md` in the Pacevera source repository
 
 Canonical URL: https://pacevera.com/terms  
-Version: 0.5.4-P0-5
-Effective date: 2026-11-12
+Version: 0.5.4-P0-6
+Effective date: 2026-12-17
 
 The mirror must remain byte-for-byte synchronized with `docs/terms-of-use.md` in the source repository. Run:
 
@@ -20,12 +20,12 @@ The canonical Terms are reproduced below.
 
 # Pacevera Terms of Use
 
-**Version:** 0.5.4-P0-5
-**Effective date:** 2026-11-12
+**Version:** 0.5.4-P0-6
+**Effective date:** 2026-12-17
 **Canonical URL:** https://pacevera.com/terms  
 **GitHub mirror:** https://github.com/pacevera/pacevera-mcp/blob/main/TERMS.md
 
-These Terms govern use of the Pacevera public preview and any future Pacevera deployment that expressly adopts them. B and C are not public services until their release gates are complete.
+These Terms govern use of the Pacevera public preview and any future Pacevera deployment that expressly adopts them. The local Google Health connector and the local Garmin Personal API sync are optional parts of the public preview. A remote service operated by Pacevera is not available yet.
 
 These Terms are an agreement between you and **Henry Yeh, an individual operator based in Taiwan, operating under the Pacevera name** (the "Service"). Pacevera is not a separate incorporated legal entity. There is no account and no charge for the public preview. Contact for these Terms: **support@pacevera.com**. A registered service address and any successor legal entity will be published before a paid or production launch.
 
@@ -75,7 +75,7 @@ You may not:
 
 ## 8. Availability and future modes
 
-The local desktop preview runs on the user's computer and has the data boundary described in the Privacy Policy. The planned local Google Health connector and remote MCP have different authorization, retention, and deletion boundaries and are not available merely because related code exists in the repository. Enterprise or user-controlled private deployments require separate written terms and, where applicable, a data-processing agreement.
+The local desktop preview runs on the user's computer and has the data boundary described in the Privacy Policy. The local Google Health connector and the local Garmin Personal API sync are available in the preview; each contacts its provider only after you set it up, and has its own authorization, retention, and deletion boundaries, also described there. A remote service operated by Pacevera is still planned and has different boundaries; it is not available merely because related code exists in the repository. Enterprise or user-controlled private deployments require separate written terms and, where applicable, a data-processing agreement.
 
 ## 9. Intellectual property
 
