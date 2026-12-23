@@ -46,7 +46,7 @@ The AI host is responsible for interpreting the user's request, collecting evide
 | Recommendation | A training suggestion generated without a required prior session or plan. |
 | Decision | A traceable change applied to an existing scheduled session or plan. |
 
-`decide_session` requires `scheduledSession` to establish the prior state. If no scheduled session is provided, the tool returns `no_scheduled_session` rather than creating a session. Use `generate_plan` when a plan is required.
+`should_i_do_todays_workout` requires `scheduledSession` to establish the prior state. If no scheduled session is provided, the tool returns `no_scheduled_session` rather than creating a session. Use `generate_plan` when a plan is required.
 
 Decision output follows five layers:
 
@@ -63,7 +63,8 @@ Decision intent and resulting action are separate fields. The same intent may pr
 | Tool | Description |
 |---|---|
 | `assess_fitness_state` | Returns recovery, readiness, muscle-group fatigue, and training-load state. |
-| `decide_session` | Evaluates a scheduled session and returns the resulting session. |
+| `check_todays_training_readiness` | Reads the local evidence and shows today's readings; it makes no decision. Desktop extension and local engine only. |
+| `should_i_do_todays_workout` | Evaluates a scheduled session and returns the resulting session. |
 | `decide_exercise_substitution` | Selects a replacement movement subject to injury and equipment constraints. |
 | `generate_plan` | Generates a periodized training plan. |
 | `preview_adjust_plan` | Returns a deterministic patch and diff for a caller-owned plan. |
@@ -92,7 +93,7 @@ Important input rules:
 - RPE may be retained as evidence but is not a term in training-load or muscle-fatigue calculations.
 - Vendor-computed values such as readiness, recovery, and Body Battery are used as reported and are not recomputed by Pacevera.
 
-A typical `decide_session` response has this shape:
+A typical `should_i_do_todays_workout` response has this shape:
 
 ```json
 {
@@ -158,7 +159,7 @@ Claude Desktop and other local MCP hosts are supported through the desktop exten
 
 ## Release status
 
-The current public release is `v0.6.6`, using Decision Engine `1.16.0` and `base_rules@1.8.1`. It is free to download and use. It includes ten public tools, bounded local continuity, personalized single-workout generation, decision traces, package validation／dry-run／rollback, and an optional local Google Health connection. The Oura and WHOOP readers were implemented from their published API specifications and have not yet been validated against real responses; Apple Health, Garmin, Google Health, and Strava readers were developed from real export files.
+The current public release is `v0.6.7`, using Decision Engine `1.17.0` and `base_rules@1.8.2`. It is free to download and use. It includes ten public tools, bounded local continuity, personalized single-workout generation, decision traces, package validation／dry-run／rollback, and an optional local Google Health connection. The Oura and WHOOP readers were implemented from their published API specifications and have not yet been validated against real responses; Apple Health, Garmin, Google Health, and Strava readers were developed from real export files.
 
 ## Support
 
@@ -169,7 +170,7 @@ The current public release is `v0.6.6`, using Decision Engine `1.16.0` and `base
 
 Pacevera is proprietary software. See [LICENSE](LICENSE) for the applicable terms.
 
-## Pacevera v0.6.6
+## Pacevera v0.6.7
 
 The Claude Desktop extension includes Today’s Brief, evidence-first local export reading, and plain-language tool titles. During installation, choose **Your exported health data folder** and select the parent folder containing any of these optional subfolders:
 
@@ -210,6 +211,8 @@ consent, and at most 100 accounts can authorize the connection, counted over the
 app's entire lifetime. Reading your own exported folders, supplying evidence
 through your AI host, and every decision tool are unaffected.
 
+v0.6.7 understands more of what you want to avoid. The two tools behind everyday questions are now `check_todays_training_readiness` and `should_i_do_todays_workout`, named for the question they answer; the earlier names keep working. When you ask for a replacement movement, you can say what to avoid in your own words, such as "avoid squats" or "my left knee hurts", in English or Chinese; those movements are left out, the answer says which, and anything it could not read is named. When a sore body part rules out every movement you had planned, it says to leave them out today instead of putting in a bodyweight squat, and a sore knee is no longer offered another kind of squat as a swap. On a day with no stored session, the card asks what you had planned and for how long. Chinese reasons use Chinese names for sessions, intensity and movements. Sessions are decided by the same thresholds as in v0.6.6.
+
 v0.6.6 stops guessing at input it cannot read. An injury stays in force until it is marked resolved, however its status is written, and the answer says when Pacevera kept one for that reason. Sleep sent in minutes, outside what a night can hold, or as two different figures for the same moment is sent back for you to confirm. So is a planned length, a time limit or a training load that is not a possible number. A workout or reading sent again, or corrected by your watch, is counted once in your saved history. In a Google export, a nap no longer replaces the night's sleep. With complete, ordinary input your sessions are decided as in v0.6.5.
 
 v0.6.5 keeps Google Health where it belongs. If a request to connect, sync or disconnect is redirected anywhere other than the address it was meant for, Pacevera stops it, so your sign-in details are not sent on; a sync stopped this way leaves the data you already have as it was. The sources behind the rule that eases a session on low readiness now include a 2026 season-long study of eleven elite swimmers, together with what it cannot tell you. The terms in this download describe the Google Health connection and Garmin sync as they are: optional parts of the preview that contact Google or Garmin only after you set them up. The same readings and the same plan give the same decision as in v0.6.4.
@@ -228,7 +231,7 @@ v0.5.9 adds an optional Garmin sync through Garmin's own Personal API. Create a 
 
 v0.5.9 also changes what a decision will do. Raising a session now needs a recovery reading from the last 24 hours, and when HRV is what carries it, the HRV reading itself must be that recent; a stale reading holds the session rather than raising it. One workout that reaches the folder through two sources — a Garmin activity also synced into Apple Health — is counted once. A measured HRV reading takes precedence over a vendor readiness score for the same day, and Body Battery is kept as evidence but no longer scored. Readings that carry only a date, such as Garmin's daily resting heart rate, are placed at local noon, so east of UTC+12 today's reading is read today. Sleep you only describe in conversation is treated as reference: it can no longer raise a session, and the answer asks you to add the night from your device. The local plan decision now reads your evidence folder instead of failing, asking to open the dashboard writes a local page with today's decision and a weekly-trends chart, and today's evidence preview also returns 7, 28 and 90-day personal reference values.
 
-v0.6.6 is free to download and use, as earlier versions were.
+v0.6.7 is free to download and use, as earlier versions were.
 
 v0.5.8 corrects three things a decision was saying that it could not support. When a movement you ruled out emptied a session, the replacement Pacevera offered had never been checked against the same restriction — say you cannot squat, and both barbell squats came out while a bodyweight squat went in, with the reason line mentioning only what had been removed. The replacement now passes the same check, and when nothing passes, no movement is named and the limitation says why instead of inventing one. It also tells you the movement is a fallback rather than something taken from your own plan, which it never used to mention at all. When no rule acts, the closing sentence no longer says every reading is in range: recovery below 60 on an already-easy day, or muscle-group fatigue at 40 on a day that is not hard, can cross a line without any rule acting, and the sentence now names the reading, the line, and why nothing stepped in. And on a week with no recorded training at all, it no longer says the target muscles carry no load from the last week — there was nothing to read, which is a different statement, and it is the one you now get.
 
